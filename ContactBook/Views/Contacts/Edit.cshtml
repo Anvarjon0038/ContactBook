@@ -1,0 +1,69 @@
+@model ContactBook.Models.Contact
+
+@{
+    ViewData["Title"] = "Редактирование";
+}
+
+<div class="container mt-5" style="max-width: 500px">
+    <h2 class="mb-4">Изменение контакта</h2>
+    <form asp-action="Edit" method="post">
+        <input asp-for="id" type="hidden" />
+
+        <div class="mb-3">
+
+            <label asp-for="firstName" class="form-label">
+                Имя
+            </label>
+
+            <input asp-for="firstName"
+                   class="form-control" />
+
+            <span asp-validation-for="firstName"
+                  class="text-danger"></span>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label asp-for="lastName" class="form-label">
+                Фамилия
+            </label>
+
+            <input asp-for="lastName"
+                   class="form-control" />
+
+            <span asp-validation-for="lastName"
+                  class="text-danger"></span>
+
+        </div>
+
+        <div class="mb-3">
+
+            <label asp-for="phone" class="form-label">
+                Телефон
+            </label>
+
+            <input asp-for="phone"
+                   class="form-control" />
+
+            <span asp-validation-for="phone"
+                  class="text-danger"></span>
+
+        </div>
+
+        <button type="submit" class="btn btn-dark">
+            Сохранить изменения
+        </button>
+
+        <a asp-action="Index"
+           class="btn btn-outline-secondary">
+            Отмена
+        </a>
+
+    </form>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
